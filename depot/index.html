@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Depot</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche"></nav>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <section class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="sheet-x" data-close aria-label="Schließen">✕</button>
+    <div id="sheet-body"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
