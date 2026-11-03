@@ -10,6 +10,8 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const tz = {timeZone:'Europe/Berlin'};
 const fmtDT = iso=>{const d=new Date(iso);return d.toLocaleDateString('de-DE',{...tz,weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('de-DE',{...tz,hour:'2-digit',minute:'2-digit'})+' Uhr'};
 const fmtD = iso=>new Date(iso).toLocaleDateString('de-DE',{...tz,day:'numeric',month:'short',year:'numeric'});
+const qty=(v)=>v.toLocaleString('de-DE',{maximumFractionDigits:6});
+const SRC='<footer class="note" style="margin-top:34px">Quelle der Kurse, Kursziele, EPS-Daten und Termine: <a href="https://bigdata.com">Bigdata.com</a>. Keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung. Kurse und Werte können von Trade Republic abweichen.</footer>';
 const stamp = new Date(D.asOf).toLocaleString('de-DE',{...tz,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr (MEZ)';
 const cur = {USD:'$',GBP:'£'};
 const COLORS=['#0a84ff','#30d158','#ff9f0a','#bf5af2','#ff453a','#64d2ff','#ffd60a','#ac8e68','#5e5ce6','#ff375f','#8e8e93','#32ade6','#a2845e','#66d4cf','#c7c7cc'];
@@ -17,7 +19,7 @@ let state={tab:'Übersicht',sort:'value'};
 const TABS=['Übersicht','Positionen','Markt','Termine','Risiko'];
 
 function tabs(){
-  $('#tabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t===state.tab}" data-tab="${t}">${t}</button>`).join('');
+  $('#tabs').innerHTML=TABS.map(t=>`<button aria-selected="${t===state.tab}" ${t===state.tab?'aria-current="page"':''} data-tab="${t}">${t}</button>`).join('');
 }
 function head(title){
   return `<h1>${title}</h1><div class="cap">Stand ${stamp}</div>`;
@@ -61,7 +63,7 @@ function viewOverview(){
     <div class="card"><div class="k">Im Plus heute</div><div class="v">${upN} von ${P.length}</div><div class="s">Positionen ohne Cash</div></div>
     <div class="card"><div class="k">Cash</div><div class="v">${eur(D.cash)}</div><div class="s">${nf(D.cash/D.total*100,1)} % des Depots</div></div>
   </div>
-  <h2>Heute im Verlauf</h2>
+  <h2>Veränderung heute</h2>
   <div class="card">${movers(sorted)}</div>
   <div class="note">Die Balken zeigen die Veränderung seit dem letzten Schlusskurs. Einen Kursverlauf über den Tag liefert die Datenquelle nicht, deshalb gibt es keine Intraday-Kurve.</div>
   <h2>Verteilung</h2>
@@ -71,7 +73,7 @@ function viewOverview(){
 
 function rowHTML(p){
   return `<button class="row" data-id="${p.id}">
-    <div><div class="n">${esc(p.name)}</div><div class="m">${p.kind==='Aktie'||p.kind==='ETF'?nf(p.shares,p.shares<1?4:2):nf(p.shares,5)} ${p.kind==='Krypto'?'BTC':'Stk.'} · ${nf(p.weight,1)} % Gewicht</div></div>
+    <div><div class="n">${esc(p.name)}</div><div class="m">${qty(p.shares)} ${p.kind==='Krypto'?'BTC':'Stk.'} · ${nf(p.weight,1)} % Gewicht</div></div>
     <div class="r">${eur(p.value)}<small class="${cls(p.day)}">${pct(p.day)} · ${sgn(p.dayEur)}${eur(Math.abs(p.dayEur))}</small></div></button>`;
 }
 function viewPositions(){
@@ -96,44 +98,46 @@ function viewMarket(){
   <h2>Rohstoffe, Krypto, Währung</h2><div class="card"><table><tr><th></th><th>Kurs</th><th>Heute</th></tr>${oth}</table></div>
   <h2>US-Renditen</h2><div class="card"><table><tr><th>Laufzeit</th><th>Rendite (Stand 02.11.)</th></tr>${yl}</table></div>
   <h2>US-Sektoren heute</h2><div class="card">${sec}</div>
-  <div class="note">Quelle: Bigdata.com (<a href="https://bigdata.com">bigdata.com</a>), Kurse mit Stand ${stamp}. EUR/USD aus EUR/JPY ÷ USD/JPY abgeleitet, weil die Quelle nur 1,12 ausgibt. KOSPI (−3,6 %) und TAIEX (−3,6 %) fallen deutlich, SK Hynix und Micron steigen trotzdem.</div>`;
+  <div class="note">Kurse mit Stand ${stamp}. EUR/USD aus EUR/JPY ÷ USD/JPY abgeleitet, weil die Quelle nur 1,12 ausgibt. EUR/USD ist aus EUR/JPY (177,21) ÷ USD/JPY (158,28) berechnet. Der koreanische KOSPI fällt um 3,6 %, SK Hynix liegt trotzdem im Plus.</div>`;
 }
 
 function viewDates(){
   const ev=P.filter(p=>p.next).sort((a,b)=>a.next.localeCompare(b.next));
   const now=new Date(D.asOf);
   const dd=iso=>Math.ceil((new Date(iso)-now)/864e5);
-  const rows=ev.map(p=>`<button class="row" data-id="${p.id}"><div><div class="n">${esc(p.name)}</div><div class="m">${fmtDT(p.next)}</div></div><div class="r">in ${dd(p.next)} ${dd(p.next)===1?'Tag':'Tagen'}<small class="flat">Konsens-EPS Vorquartal ${nf(p.epsEst,2)} $</small></div></button>`).join('');
+  const rows=ev.map(p=>`<button class="row" data-id="${p.id}"><div><div class="n">${esc(p.name)}</div><div class="m">${fmtDT(p.next)}</div></div><div class="r">in ${dd(p.next)} ${dd(p.next)===1?'Tag':'Tagen'}<small class="flat">zuletzt gemeldet ${fmtD(p.epsDate)}</small></div></button>`).join('');
   const noDate=P.filter(p=>!p.next&&p.kind==='Aktie').map(p=>p.name).join(', ');
   const rep=[...P].filter(p=>p.epsDate).sort((a,b)=>b.epsDate.localeCompare(a.epsDate)).map(p=>{const s=(p.eps-p.epsEst)/Math.abs(p.epsEst)*100;
     return `<tr><td>${p.ticker}</td><td>${fmtD(p.epsDate)}</td><td>${nf(p.eps)} $</td><td>${nf(p.epsEst)} $</td><td class="${cls(s)}">${pct(s,1)}</td></tr>`}).join('');
   return head('Termine')+`<h2>Nächste Quartalszahlen</h2><div class="list">${rows}</div>
   <div class="note">Zeiten in deutscher Zeit. Ohne Termin im Kalender: ${noDate}.</div>
   <h2>Zuletzt gemeldet</h2><div class="card"><table><tr><th>Wert</th><th>Datum</th><th>EPS</th><th>Konsens</th><th>Abw.</th></tr>${rep}</table></div>
-  <div class="note">Große Abweichungen (Vistra −52 %, SK Hynix −35 %, Alphabet −30 %, Vista Energy −23 %) stammen ungeprüft aus der Datenquelle. SK Hynix und Vista Energy waren schon am 02.11. unplausibel.</div>`;
+  <div class="note">Große Abweichungen (Vistra −52 %, Rocket Lab −37 %, SK Hynix −35 %, Alphabet −30 %, Vista Energy −23 %) stammen ungeprüft aus der Datenquelle. SK Hynix und Vista Energy waren schon am 02.11. unplausibel. Bei Rocket Lab liegt das EPS nahe null, die Prozentzahl sagt wenig.</div>`;
 }
 
 function viewRisk(){
   const stocks=P.filter(p=>p.kind==='Aktie').sort((a,b)=>b.weight-a.weight);
   const cl=P.filter(p=>p.cluster), clw=cl.reduce((s,p)=>s+p.weight,0);
   const btc=P.find(p=>p.id==='BTC'), etf=P.find(p=>p.id==='VWRP');
-  const usd=P.filter(p=>p.cur==='USD'&&p.kind!=='Krypto'||p.id==='VWRP').reduce((s,p)=>s+p.weight,0);
-  const E=D.etf;
-  const w=stocks.map(p=>`<div class="mv"><span class="t">${p.ticker}</span><div class="track" style="background:var(--fill)"><div class="fillb" style="left:0;width:${Math.min(p.weight/10*100,100)}%;background:${p.weight>=10?'var(--down)':'var(--blue)'}"></div></div><span class="p">${nf(p.weight,1)} %</span></div>`).join('');
+  const usdStocks=P.filter(p=>p.kind==='Aktie'&&p.cur==='USD').reduce((s,p)=>s+p.weight,0);
+  const etfUS=etf.weight*0.6224, usd=usdStocks+etfUS+btc.weight;
+  const E=D.etf, ovl=etf.value*(3.42+1.54+1.50+1.13)/100;
+  const ex=P.find(p=>p.id==='PANW'), clwNo=clw-ex.weight;
+  const w=stocks.map(p=>`<div class="mv"><span class="t">${p.ticker}</span><div class="track" style="background:var(--fill)"><div class="fillb" style="left:0;width:${Math.min(p.weight/10*100,100)}%;background:${p.weight>=10?'var(--down)':'var(--blue)'}"></div></div><span class="p">${nf(p.weight,1)}\u202f%</span></div>`).join('');
+  const top=[...E.top].sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<tr><td>${n}</td><td>${nf(v)}\u202f%</td></tr>`).join('');
   return head('Risiko')+`
   <div class="grid" style="margin-top:14px">
-    <div class="card"><div class="k">KI/Halbleiter/Strom-Klumpen</div><div class="v">${nf(clw,1)} %</div><div class="s">Meta, Alphabet, Broadcom, SK Hynix, Micron, Constellation, Vistra, Palo Alto</div></div>
-    <div class="card"><div class="k">Bitcoin</div><div class="v">${nf(btc.weight,1)} %</div><div class="s">${eur(btc.value,0)}</div></div>
-    <div class="card"><div class="k">All-World-ETF</div><div class="v">${nf(etf.weight,1)} %</div><div class="s">davon 62,2 % USA, 33,5 % Tech</div></div>
-    <div class="card"><div class="k">USD-Anteil (grob)</div><div class="v">${nf(usd,0)} %</div><div class="s">In USD notierte Aktien plus der USD-ETF (voll gezählt), ohne Bitcoin</div></div>
+    <div class="card"><div class="k">KI/Halbleiter/Strom-Klumpen</div><div class="v">${nf(clw,1)}\u202f%</div><div class="s">Meta, Alphabet, Broadcom, SK Hynix, Micron, Constellation, Vistra, Palo Alto. Ohne Palo Alto (Cybersecurity, Zuordnung diskutabel): ${nf(clwNo,1)}\u202f%</div></div>
+    <div class="card"><div class="k">Bitcoin</div><div class="v">${nf(btc.weight,1)}\u202f%</div><div class="s">${eur(btc.value,0)}, in USD bewertet</div></div>
+    <div class="card"><div class="k">All-World-ETF</div><div class="v">${nf(etf.weight,1)}\u202f%</div><div class="s">Fondsanteile: 62,2\u202f% USA, 33,5\u202f% Technologie</div></div>
+    <div class="card"><div class="k">USD-Abhängigkeit (grob)</div><div class="v">${nf(usd,0)}\u202f%</div><div class="s">${nf(usdStocks,1)}\u202f% in USD notierte Aktien + ${nf(btc.weight,1)}\u202f% Bitcoin + ${nf(etfUS,1)}\u202f% US-Anteil des ETF (62,2\u202f% von ${nf(etf.weight,1)}\u202f%). Andere ETF-Währungen und Firmen mit Auslandsumsatz sind nicht eingerechnet.</div></div>
   </div>
-  <h2>Einzelaktien gegen 10-%-Grenze</h2>
+  <h2>Einzelaktien gegen 10-%-Marke</h2>
   <div class="card">${w}</div>
-  <div class="note">Die Marke bei 100 % Balkenlänge entspricht 10 % Depotgewicht, die du früher genannt hast. Es ist nur eine Beobachtung. Aktuell liegt keine Position darüber, Meta ist mit ${nf(stocks[0].weight,1)} % die größte.</div>
+  <div class="note">Voller Balken = 10\u202f% Depotgewicht, eine selbst gesetzte Orientierungsmarke, reine Beobachtung. Keine Einzelaktie liegt darüber, Meta ist mit ${nf(stocks[0].weight,1)}\u202f% die größte. ETF (${nf(etf.weight,1)}\u202f%) und Bitcoin (${nf(btc.weight,1)}\u202f%) sind keine Einzelaktien und liegen über 10\u202f%.</div>
   <h2>Überschneidung mit dem ETF</h2>
-  <div class="card"><table><tr><th>Top-Werte im All-World</th><th>Gewicht</th></tr>${E.top.map(([n,v])=>`<tr><td>${n}</td><td>${nf(v)} %</td></tr>`).join('')}</table></div>
-  <div class="note">Der ETF hält Alphabet, Broadcom, Meta und Micron bereits (zusammen rund 7,6 % des Fonds). Deine Einzelpositionen verstärken diese Namen zusätzlich. Top-10 des Fonds: ${nf(E.top10)} %, TER ${nf(E.ter)} %, YTD ${pct(E.ytd)}, 1 Monat ${pct(E.m1)}, RSI ${nf(E.rsi,0)}.</div>
-  <div class="note">Keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung. Kurse können von Trade Republic abweichen.</div>`;
+  <div class="card"><table><tr><th>Top-Werte im All-World</th><th>Gewicht im Fonds</th></tr>${top}</table></div>
+  <div class="note">Alphabet erscheint im Fonds mit zwei Aktienklassen (1,92\u202f% + 1,50\u202f%), hier zusammengefasst. Alphabet, Broadcom, Meta und Micron machen zusammen rund 7,6\u202f% des Fonds aus, das sind über deinen ETF-Anteil rund ${eur(ovl,0)}, zusätzlich zu deinen Einzelpositionen. Top-10 des Fonds: ${nf(E.top10)}\u202f%, TER ${nf(E.ter)}\u202f%, YTD ${pct(E.ytd)}, 1 Monat ${pct(E.m1)}, RSI ${nf(E.rsi,0)} (Londoner Notierung).</div>`;
 }
 
 function sheet(id){
@@ -155,9 +159,10 @@ function sheet(id){
       <div class="kv"><span>Gemeldet</span><span>${fmtD(p.epsDate)}</span></div>
       <div class="kv"><span>Nächste Zahlen</span><span>${p.next?fmtDT(p.next):'kein Termin bekannt'}</span></div>
       <div class="kv"><span>Marktkapitalisierung</span><span>${nf(p.mcap/1e9,1)} Mrd. $</span></div>
-      <div class="kv"><span>News-Stimmung</span><span>${p.sent>0?'+':'−'}${nf(Math.abs(p.sent))} · ${({up:'steigend',down:'fallend',neutral:'neutral'})[p.sentDir]}</span></div>
+      <div class="kv"><span>News-Stimmung</span><span>${sgn(p.sent)}${nf(Math.abs(p.sent))} · ${({up:'steigend',down:'fallend',neutral:'neutral'})[p.sentDir]}</span></div>
     </div>
-    ${note?`<div class="note"><b>Einordnung:</b> ${esc(note)}</div>`:''}`;
+    ${note?`<div class="note"><b>Einordnung:</b> ${esc(note.t)}${note.src.length?'<br>Quellen: '+note.src.map(([l,u])=>`<a href="${u}">${esc(l)}</a>`).join(' · '):''}</div>`:''}
+    <div class="note">Kursziele, EPS-Konsens und Stimmung sind Daten Dritter (Bigdata.com), keine Empfehlung. Stimmung: Score von −1 bis +1, die Richtung (steigend, fallend, neutral) kommt von der Quelle.</div>`;
   } else if(p.kind==='ETF'){
     extra=`<div class="note">Kurs der Londoner Notierung in Pfund. Trade Republic führt eine andere Börse, der Wert ist über die Tagesveränderung (−0,92 %) fortgeschrieben.</div>`;
   } else {
@@ -166,15 +171,16 @@ function sheet(id){
   $('#sheet-body').innerHTML=`<div class="cap">${esc(p.ticker)} · ${p.kind}</div><h3 id="sheet-title">${esc(p.name)}</h3>
   <div class="big" style="font-size:40px;margin-top:10px">${eur(p.value)}</div>
   <div class="delta ${cls(p.day)}">${pct(p.day)} · ${sgn(p.dayEur)}${eur(Math.abs(p.dayEur))}</div>
-  <div class="cap" style="margin-top:4px">Kurs ${nf(p.price,2)} ${cur[p.cur]} · ${nf(p.shares,p.shares<1?5:3)} Stück · ${nf(p.weight,1)} % Gewicht</div>${extra}`;
-  $('#sheet').hidden=false; document.body.style.overflow='hidden';
+  <div class="cap" style="margin-top:4px">Kurs ${nf(p.price,2)} ${cur[p.cur]} · ${qty(p.shares)} Stück · ${nf(p.weight,1)} % Gewicht</div>${extra}`;
+  lastFocus=document.activeElement;$('#sheet').hidden=false; document.body.style.overflow='hidden';$('.sheet-x').focus();
 }
-function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
+let lastFocus=null;
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 
 function render(){
   tabs();
   const v={Übersicht:viewOverview,Positionen:viewPositions,Markt:viewMarket,Termine:viewDates,Risiko:viewRisk}[state.tab];
-  $('#app').innerHTML=v();
+  $('#app').innerHTML=v()+SRC;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab],[data-sort],[data-id],[data-close]'); if(!t) return;

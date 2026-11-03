@@ -570,11 +570,51 @@ window.DEPOT = {
   ]
  },
  "notes": {
-  "VST": "Kein klarer Auslöser gefunden. Nächste Zahlen am 6. Nov. Das letzte EPS (0,77 $ gegen 1,61 $ Konsens, −52 %) ist nicht gegen die Meldung geprüft.",
-  "RKLB": "Mission 99 (Electron) am 3. Nov. erfolgreich. Gleichzeitig drückt die 10-jährige US-Rendite (4,9 %) spekulative Wachstumswerte. Zahlen am 9. Nov.",
-  "AVGO": "Chipwerte allgemein fester (Micron +4 %, Nvidia, AMD, Broadcom je rund +3 %, CNBC). Analysten-Upgrade (DA Davidson) am 2. Nov.; Anthropic-Prospekt nennt 161,2 Mrd. $ Verpflichtungen gegenüber Broadcom.",
-  "GOOGL": "EPS 2,12 $ gegen 3,02 $ Konsens (−30 %) stammt aus der Datenquelle und ist nicht gegen Transcript oder Meldung geprüft.",
-  "SKHY": "EPS-Überraschung (−35 %) laut Datenquelle unplausibel, nicht geprüft. EUR-Wert nur über Prozentveränderung fortgeschrieben, da Trade Republic ein anderes GDR führt.",
-  "VIST": "EPS-Überraschung (−23 %) laut Datenquelle unplausibel, nicht geprüft."
+  "VST": {
+   "t": "Kein klarer Auslöser für die Bewegung gefunden. Nächste Zahlen am 6. Nov. Das letzte EPS (0,77 $ gegen 1,61 $ Konsens, −52 %) ist nicht gegen die Meldung geprüft.",
+   "src": []
+  },
+  "RKLB": {
+   "t": "Kein klarer Auslöser für die heutige Bewegung gefunden. Kontext: 99. Electron-Mission am 3. Nov. NZ-Zeit erfolgreich. Ein Seeking-Alpha-Ausblick auf die Zahlen vom 9. Nov. verweist auf die Verschiebung des Neutron-Erststarts auf 2027 und die geplante Iridium-Übernahme. Das EPS-Minus von −37 % bezieht sich auf ein Ergebnis nahe null und sagt wenig aus.",
+   "src": [
+    [
+     "Rocket Lab: Mission 99 (GlobeNewswire, 2. Nov.)",
+     "https://app.bigdata.com/documents/CAAF2F04929AC435406181F844B3C86D"
+    ],
+    [
+     "Seeking Alpha: Earnings Preview (3. Nov.)",
+     "https://app.bigdata.com/documents/8358C06795858105F6732E8E048AB809"
+    ]
+   ]
+  },
+  "AVGO": {
+   "t": "Kein einzelner Auslöser belegt. Die CNBC-Börsenmeldung nennt gleichzeitig steigende Chipwerte (Micron, Nvidia, AMD, Broadcom, Intel). Am 2. Nov. hob DA Davidson Broadcom auf Buy (The Fly). Zum Hintergrund: Der Anthropic-IPO-Prospekt nennt 161,2 Mrd. $ Verpflichtungen gegenüber Broadcom (MT Newswires). Das ist Kontext, kein belegter Kurstreiber.",
+   "src": [
+    [
+     "CNBC: Nasdaq rebounds, chip stocks bounce",
+     "https://app.bigdata.com/documents/D54A0ACB09A05ACBE4DFA6215E32754B"
+    ],
+    [
+     "The Fly: Cboe-Optionsdaten, Upgrade DA Davidson",
+     "https://app.bigdata.com/documents/85EA4CE45E76A5F7252DFEC3FD383193"
+    ],
+    [
+     "MT Newswires: Anthropic-Prospekt",
+     "https://app.bigdata.com/documents/F9384908B58C981059B4301EAA7ADEB2"
+    ]
+   ]
+  },
+  "GOOGL": {
+   "t": "EPS 2,12 $ gegen 3,02 $ Konsens (−30 %) stammt aus der Datenquelle und ist nicht gegen Meldung oder Transcript geprüft.",
+   "src": []
+  },
+  "SKHY": {
+   "t": "Die EPS-Abweichung (−35 %) laut Datenquelle war schon am 02.11. unplausibel und ist nicht geprüft. Der EUR-Wert wird nur über die Prozentveränderung fortgeschrieben, weil Trade Republic ein anderes GDR führt.",
+   "src": []
+  },
+  "VIST": {
+   "t": "Die EPS-Abweichung (−23 %) laut Datenquelle war schon am 02.11. unplausibel und ist nicht geprüft.",
+   "src": []
+  }
  }
 };
