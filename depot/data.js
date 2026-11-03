@@ -470,7 +470,12 @@ window.DEPOT = {
     "Immobilien",
     -0.17
    ]
-  ]
+  ],
+  "fxDerivation": {
+   "eurjpy": 177.21,
+   "usdjpy": 158.28,
+   "shown": 1.12
+  }
  },
  "etf": {
   "top": [
@@ -567,15 +572,36 @@ window.DEPOT = {
     "Gesundheit",
     8.29
    ]
-  ]
+  ],
+  "overlap": [
+   [
+    "Alphabet (zwei Klassen)",
+    3.42
+   ],
+   [
+    "Broadcom",
+    1.54
+   ],
+   [
+    "Meta",
+    1.5
+   ],
+   [
+    "Micron",
+    1.13
+   ]
+  ],
+  "usShare": 62.24,
+  "techShare": 33.47,
+  "day": -0.92
  },
  "notes": {
   "VST": {
-   "t": "Kein klarer Auslöser für die Bewegung gefunden. Nächste Zahlen am 6. Nov. Das letzte EPS (0,77 $ gegen 1,61 $ Konsens, −52 %) ist nicht gegen die Meldung geprüft.",
+   "t": "Kein klarer Auslöser für die Bewegung gefunden. Nächste Zahlen am 6. Nov. Das letzte EPS (0,77 $ gegen 1,61 $ Konsens, −52 %) ist nicht gegen die Meldung geprüft.",
    "src": []
   },
   "RKLB": {
-   "t": "Kein klarer Auslöser für die heutige Bewegung gefunden. Kontext: 99. Electron-Mission am 3. Nov. NZ-Zeit erfolgreich. Ein Seeking-Alpha-Ausblick auf die Zahlen vom 9. Nov. verweist auf die Verschiebung des Neutron-Erststarts auf 2027 und die geplante Iridium-Übernahme. Das EPS-Minus von −37 % bezieht sich auf ein Ergebnis nahe null und sagt wenig aus.",
+   "t": "Kein klarer Auslöser für die heutige Bewegung gefunden. Kontext: Rocket Lab meldete am 2. Nov. (UTC) die erfolgreiche 99. Electron-Mission, gestartet am 3. Nov. 05:41 Uhr NZ-Zeit. Ein Seeking-Alpha-Ausblick auf die Zahlen vom 9. Nov. nennt laut Vorschau die Verschiebung des Neutron-Erststarts auf 2027 und die geplante Iridium-Übernahme. Das EPS-Minus von −37 % bezieht sich auf ein Ergebnis nahe null und sagt wenig aus.",
    "src": [
     [
      "Rocket Lab: Mission 99 (GlobeNewswire, 2. Nov.)",
@@ -605,15 +631,15 @@ window.DEPOT = {
    ]
   },
   "GOOGL": {
-   "t": "EPS 2,12 $ gegen 3,02 $ Konsens (−30 %) stammt aus der Datenquelle und ist nicht gegen Meldung oder Transcript geprüft.",
+   "t": "EPS 2,12 $ gegen 3,02 $ Konsens (−30 %) stammt aus der Datenquelle und ist nicht gegen Meldung oder Transcript geprüft.",
    "src": []
   },
   "SKHY": {
-   "t": "Die EPS-Abweichung (−35 %) laut Datenquelle war schon am 02.11. unplausibel und ist nicht geprüft. Der EUR-Wert wird nur über die Prozentveränderung fortgeschrieben, weil Trade Republic ein anderes GDR führt.",
+   "t": "Die EPS-Abweichung (−35 %) ist laut Datenquelle nicht plausibel und im Bericht vom 02.11. schon so eingestuft, ungeprüft. Die Marktkapitalisierung bezieht sich auf das Stammunternehmen, nicht auf das GDR. Der EUR-Wert ist der Trade-Republic-Wert vom 02.11., fortgeschrieben mit der Tagesveränderung, weil Trade Republic ein anderes GDR führt.",
    "src": []
   },
   "VIST": {
-   "t": "Die EPS-Abweichung (−23 %) laut Datenquelle war schon am 02.11. unplausibel und ist nicht geprüft.",
+   "t": "Die EPS-Abweichung (−23 %) ist laut Datenquelle nicht plausibel und im Bericht vom 02.11. schon so eingestuft, ungeprüft.",
    "src": []
   }
  }
