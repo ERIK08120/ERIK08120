@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "energy level in percent as a battery; buttons to log bad sleep, gym, activity that drain it; recharge; undo; today's log",
+  "asked": "Apple style, looks like a battery",
+  "theme": false,
+  "build": "water",
+  "things": ["phone battery icon", "battery cell segments", "charging bolt", "power meter", "fuel gauge", "status bar"],
+  "ideas": [
+    {"name": "Status bar battery", "body": "one wide rounded battery body with a terminal nub, fill width = energy, green above 50, yellow-ish 20-50, red below 20", "holds": "fill width and big percent inside or beside it", "detail": "no gloss, no segments", "own": true, "ground": "#FFFFFF #F2F2F7 #34C759 #1C1C1E #000000", "type": "rounded", "rows": "icon, name, minus percent, time", "fit": 5, "calm": false},
+    {"name": "Upright cell", "body": "tall battery standing at the left, fill rises from the bottom, percent at the right", "holds": "fill height = energy", "detail": "no scale marks", "own": true, "ground": "#0B0D10 #1C1F24 #30D158 #FFFFFF", "type": "rounded", "rows": "icon and drain", "fit": 4, "calm": false},
+    {"name": "Ring like battery widget", "body": "circular ring with bolt in the middle, percent under", "holds": "ring trim = energy", "detail": "no battery outline", "own": false, "ground": "#F2F2F7 #FFFFFF #34C759 #000000", "type": "rounded", "rows": "small list", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "white card, ink number, thin green bar", "holds": "number and bar", "detail": "no object", "own": false, "ground": "#FFFFFF #F2F2F7 #1C1C1E #000000", "type": "default", "rows": "ink text rows", "fit": 3, "calm": true}
+  ]
+}

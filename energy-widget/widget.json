@@ -1,0 +1,26 @@
+{
+ "skill": "608f8014.5fb98a3e",
+ "harness": "1.1",
+ "name": "Energy Battery",
+ "prompt": "An Apple-style widget that shows my energy level as a battery. When I add an activity, say I slept badly or say I was at the gym, the battery goes down.",
+ "look": {
+  "level": 3,
+  "style": "Upright cell",
+  "idea": "How much energy is left today, as a battery",
+  "hero": "An upright battery that empties, with the percent beside it",
+  "archetype": "level",
+  "palette": "near-black ground, battery green, yellow, red",
+  "type": "rounded, percent 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
