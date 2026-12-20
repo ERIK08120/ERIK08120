@@ -1,0 +1,60 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "total streak length in days (hero), this week's 7 days with how many were kept (x of 7), a button to mark today done, undo",
+  "asked": "black, simple, glossy tone",
+  "theme": false,
+  "ownLook": true,
+  "build": "bike",
+  "things": ["flame", "calendar day tiles", "chain links", "tally marks", "polished obsidian stone", "odometer counter"],
+  "ideas": [
+    {
+      "name": "Obsidian Flame",
+      "body": "deep black ground with a soft top-to-bottom sheen, one flame icon in warm white, the streak number large in white",
+      "holds": "number = total streak days; row of 7 round dots = this week, filled white when kept, today ringed",
+      "detail": "no boxes, no color besides white and grays, no labels beyond 'Tage Streak' and weekday letters",
+      "own": false,
+      "ground": "#1C1C1E, #000000, #FFFFFF, #8E8E93, dark twin same",
+      "type": "rounded",
+      "rows": "7 weekday columns: letter over dot",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Chain Links",
+      "body": "black ground, 7 capsule links in a row, closed links bright silver, open links dim outline",
+      "holds": "links = days of this week; big number above = total streak",
+      "detail": "no flame, no text besides count and weekday letters",
+      "own": false,
+      "ground": "#0A0A0A, #2C2C2E, #D1D1D6, #636366",
+      "type": "default",
+      "rows": "links in one line",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Odometer",
+      "body": "black ground, the streak number in monospaced digits on dark tiles like a counter",
+      "holds": "digit tiles = total streak; thin bar of 7 segments below = week",
+      "detail": "no icons",
+      "own": false,
+      "ground": "#000000, #1C1C1E, #3A3A3C, #FFFFFF",
+      "type": "default",
+      "rows": "7 segments",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Plain Black Card",
+      "body": "flat black card, white number, gray caption, white dots for the week",
+      "holds": "number = streak; dots = week",
+      "detail": "no sheen, no icon color",
+      "own": false,
+      "ground": "#000000, #FFFFFF, #8E8E93, #2C2C2E",
+      "type": "default",
+      "rows": "dots row",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "skill": "608f8014.6a566bc0",
+ "harness": "1.1",
+ "name": "Streak Tracker",
+ "prompt": "Ein Streak-Widget fürs Handy, in schwarzem, simplem, glänzendem Ton. Die gesamte Laufzeit der Streak wird mitgezählt, und eine Ansicht dieser Woche zeigt, wie oft die Streak eingehalten wurde.",
+ "look": {
+  "level": 3,
+  "style": "Obsidian Flame",
+  "idea": "Days in a row and this week's kept days",
+  "hero": "the streak in days, e.g. 12 Tage",
+  "archetype": "dots",
+  "palette": "glossy black gradient, white ink, white dots",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
