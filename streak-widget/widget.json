@@ -1,8 +1,8 @@
 {
- "skill": "608f8014.6a566bc0",
+ "skill": "608f8014.cf12c544",
  "harness": "1.1",
  "name": "Streak Tracker",
- "prompt": "Ein Streak-Widget fürs Handy, in schwarzem, simplem, glänzendem Ton. Die gesamte Laufzeit der Streak wird mitgezählt, und eine Ansicht dieser Woche zeigt, wie oft die Streak eingehalten wurde.",
+ "prompt": "Ein Streak-Widget fürs Handy, in schwarzem, simplem, glänzendem Ton. Die gesamte Laufzeit der Streak wird mitgezählt, und eine Ansicht dieser Woche zeigt, wie oft die Streak eingehalten wurde. Man kann mehrere Streaks gleichzeitig führen. Die Streaks: Training (tägliches Training), learn new skill, 6k Steps, 8h sleep, no alcohol, etc.",
  "look": {
   "level": 3,
   "style": "Obsidian Flame",
